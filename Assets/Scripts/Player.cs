@@ -3,7 +3,6 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
-    [SerializeField] private float jumpHeight = 2f;
     [SerializeField] private float sprintSpeed = 2f;
 
     private InputSystem_Actions controls;
@@ -29,8 +28,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         moveInput = controls.Player.Move.ReadValue<Vector2>();
-
-        float jump = controls.Player.Jump.ReadValue<float>();
+        
         float sprint = controls.Player.Sprint.ReadValue<float>();
         bool interactPressed = controls.Player.Interact.WasPressedThisFrame();
         
@@ -38,12 +36,6 @@ public class Player : MonoBehaviour
         if (sprint > 0.5f)
         {
             currentSpeed = sprintSpeed;
-        }
-        
-        if (jump > 0.5f && isGrounded)
-        {
-            float jumpVelocity = Mathf.Sqrt(2f * Physics.gravity.magnitude * jumpHeight);
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpVelocity, rb.linearVelocity.z);
         }
         
         if (interactPressed && currentItem != null)
@@ -86,22 +78,6 @@ public class Player : MonoBehaviour
             {
                 currentItem = null;
             }
-        }
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = true;
-        }
-    }
-
-    private void OnCollisionExit(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = false;
         }
     }
 }

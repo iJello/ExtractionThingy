@@ -3247,8 +3247,8 @@ MonoBehaviour:
   visualMesh: {fileID: 165004639}
   mainCamera: {fileID: 1042336988}
   PlayerControls: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  distance: 7
-  height: 3
+  distance: 6
+  height: 1
 --- !u!1 &1070819023
 GameObject:
   m_ObjectHideFlags: 0
@@ -3844,7 +3844,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   speed: 7
-  jumpHeight: 2
   sprintSpeed: 2
   cam: {fileID: 1042336988}
 --- !u!54 &1415500928
@@ -3883,7 +3882,7 @@ Transform:
   m_GameObject: {fileID: 1415500925}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -134.75, y: 12.4, z: -195}
+  m_LocalPosition: {x: -27.5, y: 12.4, z: -372.7}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
