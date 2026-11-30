@@ -15,6 +15,7 @@ public class BattleManager : MonoBehaviour
     //Active Move buttons
     public MoveButton[] moveButtons;
     public GameObject actionButtons;
+    public GameObject partyButtons;
 
     public Creature currentCreature;
     public Creature targetCreature;
@@ -371,5 +372,15 @@ public class BattleManager : MonoBehaviour
             return;
 
         SwapParty(playerParty[index]);
+    }
+    public void CreatureSwapMenu()
+    {
+        actionButtons.SetActive(false);
+        partyButtons.SetActive(true);
+    }
+    public void attackMenu()
+    {
+        actionButtons.SetActive(true);
+        partyButtons.SetActive(false);
     }
 }
