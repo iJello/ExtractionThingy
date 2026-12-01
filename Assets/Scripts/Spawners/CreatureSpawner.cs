@@ -8,24 +8,11 @@ public class CreatureSpawner : MonoBehaviour
 
     void Start()
     {
-        GameObject[] availableLocations = (GameObject[])creatureLocations.Clone();
-        
-        for (int i = 0; i < availableLocations.Length; i++)
+        for (int i = 0; i < spawnAmount; i++)
         {
-            int randomIndex = Random.Range(i, availableLocations.Length);
-
-            GameObject temp = availableLocations[i];
-            availableLocations[i] = availableLocations[randomIndex];
-            availableLocations[randomIndex] = temp;
-        }
-        
-        int amountToSpawn = Mathf.Min(spawnAmount, availableLocations.Length);
-
-        for (int i = 0; i < amountToSpawn; i++)
-        {
-            GameObject location = availableLocations[i];
-            GameObject creature = creaturePrefabs[Random.Range(0, creaturePrefabs.Length)];
-            Instantiate(creature, location.transform.position, location.transform.rotation);
+            GameObject creatureLocation = creatureLocations[Random.Range(0, creatureLocations.Length)];
+            GameObject creaturePrefab = creaturePrefabs[Random.Range(0, creaturePrefabs.Length)];
+            Instantiate(creaturePrefab, creatureLocation.transform.position, creatureLocation.transform.rotation);
         }
     }
 }

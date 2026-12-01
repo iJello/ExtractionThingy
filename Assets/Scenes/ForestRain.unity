@@ -14742,7 +14742,7 @@ MonoBehaviour:
   - {fileID: 4543425661086633155, guid: 0d73ce945e8a7244db1abfc63d36860d, type: 3}
   - {fileID: 4247486195201337410, guid: 3c6b1de63c687bd4986bc4f01c8b84d5, type: 3}
   - {fileID: 1010758613264816318, guid: d347beb80eae1f64f9d86001058491da, type: 3}
-  spawnAmount: 50
+  spawnAmount: 200
 --- !u!1001 &1775696262
 PrefabInstance:
   m_ObjectHideFlags: 0
