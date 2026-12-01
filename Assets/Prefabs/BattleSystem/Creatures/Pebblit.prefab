@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoneToss
   moveName: 
   actionPointCost: 2
+  aiPriority: 5
   damage: 20
   typeColor: {r: 0.6470588, g: 0.1647059, b: 0.1647059, a: 1}
   StatusIcon: {fileID: 21300000, guid: 9b2a03017eb22824fb5fe500ab22f4bc, type: 3}
@@ -95,6 +96,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
   moveName: Light
   actionPointCost: 1
+  aiPriority: 5
   damage: 10
   typeColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &3327138218783767337
@@ -143,6 +145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EarthFissure
   moveName: EarthFissure
   actionPointCost: 5
+  aiPriority: 5
   damage: 50
   typeColor: {r: 0.6470588, g: 0.1647059, b: 0.1647059, a: 1}
   StatusIcon: {fileID: 21300000, guid: 40100e5302d998948b89728261438872, type: 3}
@@ -260,6 +263,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f4260ce707818b4c853af03a2520b21, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4989815744100516507}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f4260ce707818b4c853af03a2520b21, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7446329003418626096}
   m_SourcePrefab: {fileID: 100100000, guid: 6f4260ce707818b4c853af03a2520b21, type: 3}
 --- !u!1 &3529912837080205641 stripped
 GameObject:
@@ -307,6 +313,28 @@ MonoBehaviour:
   targetRenderers: []
   fadeInTime: 0.08
   fadeOutTime: 0.35
+--- !u!95 &7446329003418626096
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3529912837080205641}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d9ce4969c5c5ad14b810238c7b2120bc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &4302931786665661427 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6f4260ce707818b4c853af03a2520b21, type: 3}
