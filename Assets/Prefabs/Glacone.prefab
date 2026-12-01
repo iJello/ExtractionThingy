@@ -96,9 +96,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 189424f07c8ae1042908d41fe725b544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreatureMovement
-  wanderRadius: 10
+  wanderRadius: 25
   minWaitTime: 1
   maxWaitTime: 4
+  detectionRadius: 10
 --- !u!1001 &2823233024318464357
 PrefabInstance:
   m_ObjectHideFlags: 0
