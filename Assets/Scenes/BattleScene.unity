@@ -6145,6 +6145,10 @@ PrefabInstance:
       propertyPath: aiPriority
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 8194602736615389894, guid: 4e82d7f4017d6a740a5eb79365a8a73f, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

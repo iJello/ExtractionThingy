@@ -447,6 +447,10 @@ public class BattleManager : MonoBehaviour
     public void InitializePlayerParty()
     {
         playerParty.Clear();
+        playerCreaturePrefabs = BattleSceneDataHolder.playerParty;
+        
+
+
 
         if (playerCreaturePrefabs.Count == 0)
         {
