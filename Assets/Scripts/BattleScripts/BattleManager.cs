@@ -8,8 +8,12 @@ public class BattleManager : MonoBehaviour
 {
     public Creature player;
     public Creature opponent;
+    
 
-    [Header("Player Party")]
+    [Header("Spawn Platforms")]
+    public GameObject allyPlatform;
+    public GameObject enemyPlatform;
+
     [Header("Player Party")]
     public List<Creature> playerCreaturePrefabs = new List<Creature>();
 
@@ -301,44 +305,50 @@ public class BattleManager : MonoBehaviour
     {
         Creature nextCreature = null;
 
-        //New Living?
         foreach (Creature creature in playerParty)
         {
-            if (creature != null && creature.IsAlive() && creature != player)
+            if (creature != null &&
+                creature.IsAlive() &&
+                creature != player)
             {
                 nextCreature = creature;
                 break;
             }
         }
 
-        //No living
         if (nextCreature == null)
         {
-
             actionButtons.SetActive(false);
             partyButtons.SetActive(false);
 
             GameManager.instance.Lose();
             return;
         }
-        //Yes Living
+
         player.gameObject.SetActive(false);
 
         player = nextCreature;
         player.gameObject.SetActive(true);
 
-        currentCreature = player;
-
         if (playerTurn)
+        {
+            currentCreature = player;
             targetCreature = opponent;
+
+            UpdateMoveButtons();
+        }
         else
-            targetCreature = opponent;
+        {
+            currentCreature = opponent;
+            targetCreature = player;
+        }
 
         playerHealthBar = player.healthBar;
         PlayerTurnIndicator = player.turnIndicator;
 
-        UpdateMoveButtons();
         HandleUI();
+
+ 
     }
     public void UpdateMoveButtons()
     {
@@ -452,7 +462,8 @@ public class BattleManager : MonoBehaviour
             Creature newCreature = Instantiate(
                 prefab,
                 playerSpawnPoint.position,
-                playerSpawnPoint.rotation
+                playerSpawnPoint.rotation,
+                allyPlatform.transform
             );
 
             
