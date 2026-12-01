@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: ScrapPile
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Scrap
-  icon: {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: 21300000, guid: 09d92fc9814c01443b389a7f07bf6956, type: 3}

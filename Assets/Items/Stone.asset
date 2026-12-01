@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Stone
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Stone
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9fccb178dff806a47be9eb3dbf0eec4c, type: 3}
