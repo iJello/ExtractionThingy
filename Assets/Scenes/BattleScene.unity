@@ -3434,6 +3434,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1190779161}
   m_CullTransparentMesh: 1
+--- !u!1 &1230080909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1230080911}
+  - component: {fileID: 1230080910}
+  m_Layer: 0
+  m_Name: PlayerPartyHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1230080910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230080909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa52a171985f499428a19cf21aa92551, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPartyScript
+  playerCreatures:
+  - {fileID: 8598282083559814338, guid: a66da24b52ca2dc4aafe5eb76e2a1482, type: 3}
+  - {fileID: 2793090898627340829, guid: 8c2a6b30accfc3a4e878a74f26949b0e, type: 3}
+  - {fileID: 4864991473278467146, guid: d334dc190e0913545ab6b49f26d446d2, type: 3}
+--- !u!4 &1230080911
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230080909}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.20033, y: 0.11121, z: -11.32948}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1238236728
 GameObject:
   m_ObjectHideFlags: 0
@@ -5889,10 +5937,7 @@ MonoBehaviour:
   opponent: {fileID: 6385411126224138176}
   allyPlatform: {fileID: 390455357}
   enemyPlatform: {fileID: 286025908}
-  playerCreaturePrefabs:
-  - {fileID: 4864991473278467146, guid: d334dc190e0913545ab6b49f26d446d2, type: 3}
-  - {fileID: 8598282083559814338, guid: a66da24b52ca2dc4aafe5eb76e2a1482, type: 3}
-  - {fileID: 2793090898627340829, guid: 8c2a6b30accfc3a4e878a74f26949b0e, type: 3}
+  playerCreaturePrefabs: []
   playerParty:
   - {fileID: 0}
   - {fileID: 0}
@@ -6188,3 +6233,4 @@ SceneRoots:
   - {fileID: 1704338855}
   - {fileID: 565206733}
   - {fileID: 1097685554}
+  - {fileID: 1230080911}
