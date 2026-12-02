@@ -10,12 +10,16 @@ public class CreatureMovement : MonoBehaviour
     
     [SerializeField] private float detectionRadius = 10f;
 
+    [SerializeField] public Creature enemyPrefab;
+
     private NavMeshAgent navMesh;
     private Vector3 center;
     private float waitTimer;
     
     private Transform player;
     private bool isChasing;
+
+    
 
     void Start()
     {
@@ -94,6 +98,8 @@ public class CreatureMovement : MonoBehaviour
         {
             Debug.Log("Test");
             SceneManager.LoadScene("BattleScene");
+            BattleSceneDataHolder.enemyCreature = enemyPrefab;
+
         }
     }
 }
