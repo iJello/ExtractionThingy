@@ -471,7 +471,7 @@ Transform:
   m_GameObject: {fileID: 286025908}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.19628842, z: 0, w: 0.98054624}
-  m_LocalPosition: {x: 1.914, y: 0, z: -0.9899998}
+  m_LocalPosition: {x: 1.914, y: 0.25, z: -0.9899998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5500,6 +5500,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1973586543}
+  - component: {fileID: 1973586544}
   m_Layer: 0
   m_Name: EnemyCreatureHolder
   m_TagString: Untagged
@@ -5522,6 +5523,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1973586544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973586542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ad6ff7f81344c4d87839c68094d652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHolderScript
+  creatureEnemy: {fileID: 2793090898627340829, guid: 8c2a6b30accfc3a4e878a74f26949b0e, type: 3}
 --- !u!1 &1983859852
 GameObject:
   m_ObjectHideFlags: 0
@@ -6004,7 +6018,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  EnemySpawn: {fileID: 0}
+  enemySpawn: {fileID: 1455413269}
   playerSpawnPoint: {fileID: 1855814792}
   moveButtons:
   - {fileID: 1888311574}
