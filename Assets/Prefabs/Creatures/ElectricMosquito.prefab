@@ -51,6 +51,7 @@ MonoBehaviour:
   minWaitTime: 0.1
   maxWaitTime: 0.5
   detectionRadius: 10
+  enemyPrefab: {fileID: 6965249287479867185, guid: 4e82d7f4017d6a740a5eb79365a8a73f, type: 3}
 --- !u!195 &5598548132195708043
 NavMeshAgent:
   m_ObjectHideFlags: 0

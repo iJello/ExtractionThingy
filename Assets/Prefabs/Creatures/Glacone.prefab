@@ -100,6 +100,7 @@ MonoBehaviour:
   minWaitTime: 0.1
   maxWaitTime: 0.5
   detectionRadius: 10
+  enemyPrefab: {fileID: 4864991473278467146, guid: d334dc190e0913545ab6b49f26d446d2, type: 3}
 --- !u!1001 &2823233024318464357
 PrefabInstance:
   m_ObjectHideFlags: 0
