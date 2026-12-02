@@ -293,7 +293,7 @@ public class BattleManager : MonoBehaviour
 
             actionButtons.SetActive(false);
             partyButtons.SetActive(false);
-
+            SavePlayerParty();
             GameManager.instance.Win();
             return;
         }
@@ -495,6 +495,7 @@ public class BattleManager : MonoBehaviour
             player.gameObject.SetActive(true);
 
             Debug.Log("Starting creature: " + player.name);
+            SwitchToNextAliveCreature();
         }
     }
 
