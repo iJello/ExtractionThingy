@@ -418,7 +418,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1501783028649558898}
-  - component: {fileID: 2196181086448963938}
+  - component: {fileID: 6179364406362012241}
   m_Layer: 0
   m_Name: Medium
   m_TagString: Untagged
@@ -441,7 +441,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7814854917309390884}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2196181086448963938
+--- !u!114 &6179364406362012241
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -450,15 +450,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6795395955717165355}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06b7edddba5ac0c439b2ad0a0cb392a2, type: 3}
+  m_Script: {fileID: 11500000, guid: 67f43805bc29112408aa84c616fc5a0a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RushingStream
+  m_EditorClassIdentifier: Assembly-CSharp::FlameBurst
   moveName: 
   actionPointCost: 1
   aiPriority: 5
   damage: 10
-  typeColor: {r: 0, g: 0, b: 1, a: 1}
-  StatusIcon: {fileID: 21300000, guid: eca57c8ea3213ac41bb7edf1ddf281cf, type: 3}
+  typeColor: {r: 1, g: 0.6470588, b: 0, a: 1}
+  StatusIcon: {fileID: 21300000, guid: 992ef0d48d49c964ca9d1c82b2018c83, type: 3}
 --- !u!1 &6865623562447646565
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,7 +502,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5978381166018957571}
-  - component: {fileID: 6120165944140613555}
+  - component: {fileID: 9040352862969974233}
   m_Layer: 0
   m_Name: Heavy
   m_TagString: Untagged
@@ -525,7 +525,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7814854917309390884}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6120165944140613555
+--- !u!114 &9040352862969974233
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -534,14 +534,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 6880913227240716049}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fee607bbea9603541843116ed52c13a1, type: 3}
+  m_Script: {fileID: 11500000, guid: a65b155b6f94a904d9c757e05e90e37a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlashFlood
+  m_EditorClassIdentifier: Assembly-CSharp::FieryExplosion
   moveName: 
   actionPointCost: 1
   aiPriority: 5
-  damage: 20
-  typeColor: {r: 0, g: 0, b: 1, a: 1}
+  damage: 30
+  typeColor: {r: 1, g: 0.6470588, b: 0, a: 1}
+  StatusIcon: {fileID: 21300000, guid: 992ef0d48d49c964ca9d1c82b2018c83, type: 3}
 --- !u!1 &8025729322501518773
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,8 +602,8 @@ MonoBehaviour:
   shaderController: {fileID: 6714675093821016289}
   moves:
   - {fileID: 7234478727763164054}
-  - {fileID: 2196181086448963938}
-  - {fileID: 6120165944140613555}
+  - {fileID: 6179364406362012241}
+  - {fileID: 9040352862969974233}
   activeStatuses: []
   statusIconUI: {fileID: 6797595541330152167}
 --- !u!114 &6714675093821016289
