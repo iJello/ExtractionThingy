@@ -4,15 +4,17 @@ public class CreatureSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject[] creatureLocations;
     [SerializeField] private GameObject[] creaturePrefabs;
-    [SerializeField] private int spawnAmount;
+    [SerializeField] private int spawnPerLocation;
 
     void Start()
     {
-        for (int i = 0; i < spawnAmount; i++)
+        foreach (GameObject location in creatureLocations)
         {
-            GameObject creatureLocation = creatureLocations[Random.Range(0, creatureLocations.Length)];
-            GameObject creaturePrefab = creaturePrefabs[Random.Range(0, creaturePrefabs.Length)];
-            Instantiate(creaturePrefab, creatureLocation.transform.position, creatureLocation.transform.rotation);
+            for (int i = 0; i < spawnPerLocation; i++)
+            {
+                GameObject creaturePrefab = creaturePrefabs[Random.Range(0, creaturePrefabs.Length)];
+                Instantiate(creaturePrefab, location.transform.position, location.transform.rotation);
+            }
         }
     }
 }

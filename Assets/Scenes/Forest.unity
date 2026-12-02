@@ -5136,7 +5136,7 @@ MonoBehaviour:
   - {fileID: 4247486195201337410, guid: 3c6b1de63c687bd4986bc4f01c8b84d5, type: 3}
   - {fileID: 1010758613264816318, guid: d347beb80eae1f64f9d86001058491da, type: 3}
   - {fileID: 4996242768790325220, guid: aa15f87d5cf6890458a095be78e4a5bb, type: 3}
-  spawnAmount: 50
+  spawnPerLocation: 3
 --- !u!1001 &1775696262
 PrefabInstance:
   m_ObjectHideFlags: 0

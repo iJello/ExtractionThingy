@@ -9459,7 +9459,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 1, y: 1, z: 0}
+    m_Scale: {x: 0.5, y: 0.5, z: 0}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -12418,7 +12418,7 @@ ParticleSystem:
     m_Dampen:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -12471,7 +12471,7 @@ ParticleSystem:
     m_Bounce:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -14742,7 +14742,7 @@ MonoBehaviour:
   - {fileID: 4543425661086633155, guid: 0d73ce945e8a7244db1abfc63d36860d, type: 3}
   - {fileID: 4247486195201337410, guid: 3c6b1de63c687bd4986bc4f01c8b84d5, type: 3}
   - {fileID: 1010758613264816318, guid: d347beb80eae1f64f9d86001058491da, type: 3}
-  spawnAmount: 200
+  spawnPerLocation: 3
 --- !u!1001 &1775696262
 PrefabInstance:
   m_ObjectHideFlags: 0

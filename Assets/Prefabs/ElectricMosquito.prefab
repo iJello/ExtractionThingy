@@ -47,9 +47,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 189424f07c8ae1042908d41fe725b544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreatureMovement
-  wanderRadius: 25
-  minWaitTime: 1
-  maxWaitTime: 4
+  wanderRadius: 50
+  minWaitTime: 0.1
+  maxWaitTime: 0.5
   detectionRadius: 10
 --- !u!195 &5598548132195708043
 NavMeshAgent:
