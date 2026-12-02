@@ -10,14 +10,17 @@ public class BattleManager : MonoBehaviour
     public Creature opponent;
     
 
-    [Header("Spawn Platforms")]
+    
     public GameObject allyPlatform;
     public GameObject enemyPlatform;
 
-    [Header("Player Party")]
+   
     public List<Creature> playerCreaturePrefabs = new List<Creature>();
 
     public List<Creature> playerParty = new List<Creature>();
+
+    
+    public Transform enemySpawn;
 
     public Transform playerSpawnPoint;
 
@@ -62,6 +65,7 @@ public class BattleManager : MonoBehaviour
         Cursor.visible = true;
 
         InitializePlayerParty();
+        InitializeEnemyCreature();
         
         playerHealthBar = player.healthBar;
         PlayerTurnIndicator = player.turnIndicator;
@@ -444,13 +448,18 @@ public class BattleManager : MonoBehaviour
         partyButtons.SetActive(false);
     }
     
+    public void InitializeEnemyCreature()
+    {
+
+        Creature prefab = BattleSceneDataHolder.enemyCreature;
+        Creature newCreature = Instantiate(prefab, enemySpawn.position, enemySpawn.rotation, enemyPlatform.transform);
+        opponent = newCreature;
+    }
     public void InitializePlayerParty()
     {
         playerParty.Clear();
+
         playerCreaturePrefabs = BattleSceneDataHolder.playerParty;
-        
-
-
 
         if (playerCreaturePrefabs.Count == 0)
         {
@@ -458,26 +467,27 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        foreach (Creature prefab in playerCreaturePrefabs)
+        for (int i = 0; i < playerCreaturePrefabs.Count; i++)
         {
+            Creature prefab = playerCreaturePrefabs[i];
+
             if (prefab == null)
                 continue;
 
-            Creature newCreature = Instantiate(
-                prefab,
-                playerSpawnPoint.position,
-                playerSpawnPoint.rotation,
-                allyPlatform.transform
-            );
+            Creature newCreature = Instantiate(prefab, playerSpawnPoint.position, playerSpawnPoint.rotation, allyPlatform.transform);
 
-            
+            if (i < BattleSceneDataHolder.playerCreatureStates.Count)
+            {
+                BattleSceneDataHolder.playerCreatureStates[i].ApplyTo(newCreature);
+
+                Debug.Log(newCreature.name + " data restored!");
+            }
+
             playerParty.Add(newCreature);
 
-            
             newCreature.gameObject.SetActive(false);
         }
 
-        
         if (playerParty.Count > 0)
         {
             player = playerParty[0];
@@ -487,5 +497,23 @@ public class BattleManager : MonoBehaviour
             Debug.Log("Starting creature: " + player.name);
         }
     }
+
+    public void SavePlayerParty()
+    {
+        BattleSceneDataHolder.playerCreatureStates.Clear();
+
+        foreach (Creature creature in playerParty)
+        {
+            if (creature == null)
+                continue;
+
+            CreatureSaveData data = new CreatureSaveData(creature);
+
+            BattleSceneDataHolder.playerCreatureStates.Add(data);
+        }
+
+        Debug.Log("Player party saved!");
+    }
+
 
 }
