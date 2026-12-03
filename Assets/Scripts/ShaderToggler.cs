@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ShaderToggler : MonoBehaviour
 {
@@ -9,17 +10,20 @@ public class ShaderToggler : MonoBehaviour
 
         shaderObjects = GameObject.FindGameObjectsWithTag("ShaderBasedTexturing");
     }
-
     void Update()
     {
+        if (Keyboard.current == null)
+            return;
 
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
+            Debug.Log("off");
             ToggleShader(false);
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha2))
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
         {
+            Debug.Log("on");
             ToggleShader(true);
         }
     }
@@ -36,9 +40,9 @@ public class ShaderToggler : MonoBehaviour
             foreach (Material mat in rend.materials)
             {
                 if (state)
-                    mat.EnableKeyword("Boolean");
+                    mat.EnableKeyword("_BOOLEAN");
                 else
-                    mat.DisableKeyword("Boolean");
+                    mat.DisableKeyword("_BOOLEAN");
             }
         }
     }
