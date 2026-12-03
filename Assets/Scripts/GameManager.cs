@@ -71,6 +71,6 @@ public class GameManager : MonoBehaviour
     private void GoToMainBase()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Forest");
+        SceneManager.LoadScene("ForestRain");
     }
 }

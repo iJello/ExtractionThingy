@@ -251,6 +251,7 @@ public class BattleManager : MonoBehaviour
         }
         currentCreature.ApplyStatusEffects();
         currentCreature.TickStatuses();
+        CheckDead();
         Debug.Log(currentCreature.name +
                   " stored remaining AP. Player stored: " +
                   playerStoredAP + ", Opponent stored: " +
