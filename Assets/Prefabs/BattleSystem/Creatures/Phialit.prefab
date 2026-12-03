@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
   moveName: BasicAttack
   actionPointCost: 1
-  aiPriority: 5
+  aiPriority: 1
   damage: 10
   typeColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &3213147394998584149
@@ -454,8 +454,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameBurst
   moveName: 
-  actionPointCost: 1
-  aiPriority: 5
+  actionPointCost: 2
+  aiPriority: 3
   damage: 10
   typeColor: {r: 1, g: 0.6470588, b: 0, a: 1}
   StatusIcon: {fileID: 21300000, guid: 992ef0d48d49c964ca9d1c82b2018c83, type: 3}
@@ -538,8 +538,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FieryExplosion
   moveName: 
-  actionPointCost: 1
-  aiPriority: 5
+  actionPointCost: 4
+  aiPriority: 6
   damage: 30
   typeColor: {r: 1, g: 0.6470588, b: 0, a: 1}
   StatusIcon: {fileID: 21300000, guid: 992ef0d48d49c964ca9d1c82b2018c83, type: 3}

@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
   moveName: BasicAttack
   actionPointCost: 1
-  aiPriority: 5
+  aiPriority: 1
   damage: 10
   typeColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &4309162735255204385
@@ -581,8 +581,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RushingStream
   moveName: 
-  actionPointCost: 1
-  aiPriority: 5
+  actionPointCost: 2
+  aiPriority: 6
   damage: 10
   typeColor: {r: 0, g: 0, b: 1, a: 1}
   StatusIcon: {fileID: 21300000, guid: eca57c8ea3213ac41bb7edf1ddf281cf, type: 3}
@@ -665,8 +665,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashFlood
   moveName: 
-  actionPointCost: 1
-  aiPriority: 5
+  actionPointCost: 2
+  aiPriority: 3
   damage: 20
   typeColor: {r: 0, g: 0, b: 1, a: 1}
 --- !u!1 &7742141448424123532

@@ -10,7 +10,10 @@ public class BattleManager : MonoBehaviour
     public Creature opponent;
     
 
-    
+    public AudioSource audioSource;
+    public AudioClip attackSound;
+
+
     public GameObject allyPlatform;
     public GameObject enemyPlatform;
 
@@ -163,6 +166,10 @@ public class BattleManager : MonoBehaviour
         currentAP -= move.actionPointCost;
         currentCreature.AttackAnim();
         move.Action(currentCreature, targetCreature);
+        if (audioSource != null && attackSound != null)
+        {
+            audioSource.PlayOneShot(attackSound);
+        }
 
         Debug.Log("Remaining AP: " + currentAP);
         HandleUI();
