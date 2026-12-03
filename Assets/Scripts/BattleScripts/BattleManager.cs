@@ -107,7 +107,6 @@ public class BattleManager : MonoBehaviour
             //Check Status
             CheckEarlyStatus();
 
-            
         }
         else
         {
