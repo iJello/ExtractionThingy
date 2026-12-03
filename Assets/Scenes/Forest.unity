@@ -2766,6 +2766,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fdff749ab1802449a9a1eb0e0248d18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShaderToggler
+  shaderObjects: []
 --- !u!4 &803949168
 Transform:
   m_ObjectHideFlags: 0
@@ -4324,7 +4325,7 @@ Transform:
   m_GameObject: {fileID: 1415500925}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -186.4, y: 12.4, z: -457.3}
+  m_LocalPosition: {x: -156.2, y: 12.4, z: -399.82}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
