@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShaderToggleManager : MonoBehaviour
+public class ShaderToggler : MonoBehaviour
 {
     private GameObject[] shaderObjects;
 
