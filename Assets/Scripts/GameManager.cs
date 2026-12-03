@@ -45,6 +45,8 @@ public class GameManager : MonoBehaviour
     public void Lose()
     {
         ShowEndPanel("You Lost!");
+                Appliation.Quit();
+
     }
 
     private void ShowEndPanel(string text)
@@ -72,5 +74,9 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("ForestRain");
+    }
+    private void Exit()
+    {
+        Appliation.Quit();
     }
 }
