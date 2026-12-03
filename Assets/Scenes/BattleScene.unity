@@ -3972,7 +3972,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TempAudioManager
   audioSource: {fileID: 1439201422}
-  creatureSounds: []
+  creatureSounds:
+  - name: Seade
+    clip: {fileID: 8300000, guid: 9b41e87c847f9264a9f9c0b662c81f56, type: 3}
+    volume: 0
+  - name: Phialit
+    clip: {fileID: 0}
+    volume: 0
+  - name: Piniorb
+    clip: {fileID: 8300000, guid: de7abd0ffc018184884fecf38200e45d, type: 3}
+    volume: 1
+  - name: Pebblit
+    clip: {fileID: 8300000, guid: e9f9bd6cddd274a4f8c76210b002c973, type: 3}
+    volume: 0
+  - name: Glacone
+    clip: {fileID: 8300000, guid: a8c29482e745eb64eb588b90ff92c934, type: 3}
+    volume: 0
+  - name: ElecticMusquito
+    clip: {fileID: 8300000, guid: 435b7d95e8b947b4b88c0419090ab3e9, type: 3}
+    volume: 1
 --- !u!4 &1439201424
 Transform:
   m_ObjectHideFlags: 0
@@ -6094,8 +6112,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
   player: {fileID: 0}
   opponent: {fileID: 0}
-  audioSource: {fileID: 2060332575}
-  attackSound: {fileID: 8300000, guid: 0742e01e0c6736243a49eb311832b94a, type: 3}
+  audioSource: {fileID: 0}
+  attackSound: {fileID: 0}
   allyPlatform: {fileID: 390455357}
   enemyPlatform: {fileID: 286025908}
   playerCreaturePrefabs: []
