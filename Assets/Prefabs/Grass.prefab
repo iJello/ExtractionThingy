@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Grass
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 03b4f3210e5fc324d97bb24943ac4178, type: 3}
+      propertyPath: m_TagString
+      value: ShaderBasedTexturing
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

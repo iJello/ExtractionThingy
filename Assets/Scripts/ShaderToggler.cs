@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ShaderToggler : MonoBehaviour
 {
-    private GameObject[] shaderObjects;
+    [SerializeField] private GameObject[] shaderObjects;
 
     void Start()
     {

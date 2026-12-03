@@ -11,6 +11,7 @@ TagManager:
   - ElectricMosquito
   - Seade
   - Pebblit
+  - ShaderBasedTexturing
   layers:
   - Default
   - TransparentFX
