@@ -88,6 +88,8 @@ public class BattleManager : MonoBehaviour
     {
         if (playerTurn)
         {
+            CheckDead();
+
             currentCreature = player;
             targetCreature = opponent;
             actionButtons.SetActive(true);
@@ -501,7 +503,7 @@ public class BattleManager : MonoBehaviour
             player.gameObject.SetActive(true);
 
             Debug.Log("Starting creature: " + player.name);
-            CheckDead();
+            
         }
     }
 
