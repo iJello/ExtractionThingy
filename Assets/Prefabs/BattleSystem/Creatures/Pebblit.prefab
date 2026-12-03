@@ -504,6 +504,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4302931786665661427}
     m_Modifications:
+    - target: {fileID: 1153118748148761597, guid: 576315e519d1bde46898432271f516b4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 43.6
+      objectReference: {fileID: 0}
     - target: {fileID: 3847209924681606403, guid: 576315e519d1bde46898432271f516b4, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 42.1
@@ -614,6 +618,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6645156234989651645, guid: 576315e519d1bde46898432271f516b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631711601784981966, guid: 576315e519d1bde46898432271f516b4, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9156070279947183641, guid: 576315e519d1bde46898432271f516b4, type: 3}

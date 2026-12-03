@@ -501,7 +501,7 @@ public class BattleManager : MonoBehaviour
             player.gameObject.SetActive(true);
 
             Debug.Log("Starting creature: " + player.name);
-            SwitchToNextAliveCreature();
+            CheckDead();
         }
     }
 
