@@ -2,15 +2,35 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections.Generic;
 
 public class BattleManager : MonoBehaviour
 {
     public Creature player;
     public Creature opponent;
+    
+
+    public AudioSource audioSource;
+    public AudioClip attackSound;
+
+
+    public GameObject allyPlatform;
+    public GameObject enemyPlatform;
+
+   
+    public List<Creature> playerCreaturePrefabs = new List<Creature>();
+
+    public List<Creature> playerParty = new List<Creature>();
+
+    
+    public Transform enemySpawn;
+
+    public Transform playerSpawnPoint;
 
     //Active Move buttons
     public MoveButton[] moveButtons;
     public GameObject actionButtons;
+    public GameObject partyButtons;
 
     public Creature currentCreature;
     public Creature targetCreature;
@@ -26,6 +46,11 @@ public class BattleManager : MonoBehaviour
 
     private bool playerTurn = true;
 
+    //added var for pointer
+    public bool IsPlayerTurn => playerTurn;
+    public int CurrentAP => currentAP;
+
+    public EnemyAI enemyAI;
     //UI stuff
     public Slider playerHealthBar;
     public Slider enemyHealthBar;
@@ -41,9 +66,19 @@ public class BattleManager : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        InitializePlayerParty();
+        InitializeEnemyCreature();
         
+        playerHealthBar = player.healthBar;
+        PlayerTurnIndicator = player.turnIndicator;
+
+        enemyHealthBar = opponent.healthBar;
+        EnemyTurnIndicator = opponent.turnIndicator;
+
         currentCreature = player;
         targetCreature = opponent;
+
 
         StartTurn();
         HandleUI();
@@ -55,7 +90,7 @@ public class BattleManager : MonoBehaviour
         {
             currentCreature = player;
             targetCreature = opponent;
-
+            actionButtons.SetActive(true);
             UpdateMoveButtons();
             playerBaseAP = Mathf.Min(6, playerBaseAP + 1);
             currentBaseAP = playerBaseAP;
@@ -80,7 +115,8 @@ public class BattleManager : MonoBehaviour
         {
             currentCreature = opponent;
             targetCreature = player;
-            UpdateMoveButtons();
+            actionButtons.SetActive(false);
+            
             opponentBaseAP = Mathf.Min(6, opponentBaseAP + 1);
             currentBaseAP = opponentBaseAP;
             currentAP = currentBaseAP + opponentStoredAP;
@@ -97,6 +133,10 @@ public class BattleManager : MonoBehaviour
             CheckEarlyStatus();
             
         }
+        if (!playerTurn && enemyAI != null)
+        {
+            enemyAI.TakeTurn();
+        }
 
         Debug.Log(currentCreature.name +
                   "'s turn. AP: " + currentAP);
@@ -105,6 +145,7 @@ public class BattleManager : MonoBehaviour
     //  ATTACK stuff
     public void Attack(MovesBase move)
     {
+        Debug.Log(currentCreature.name);
         
         if (move == null || currentCreature == null ||
             targetCreature == null)
@@ -123,8 +164,12 @@ public class BattleManager : MonoBehaviour
         }
 
         currentAP -= move.actionPointCost;
-
+        currentCreature.AttackAnim();
         move.Action(currentCreature, targetCreature);
+        if (audioSource != null && attackSound != null)
+        {
+            audioSource.PlayOneShot(attackSound);
+        }
 
         Debug.Log("Remaining AP: " + currentAP);
         HandleUI();
@@ -248,23 +293,72 @@ public class BattleManager : MonoBehaviour
     }
     public void CheckDead()
     {
-        if (!player.IsAlive() || !opponent.IsAlive())
+        if (!opponent.IsAlive())
         {
-            Debug.Log("Battle is over!");
+            Debug.Log("Battle is over! You win!");
 
-            if (!player.IsAlive())
-            {
-                actionButtons.SetActive(false);
-                GameManager.instance.Lose();
-            }
-            else if (!opponent.IsAlive())
-            {
-                actionButtons.SetActive(false);
-                GameManager.instance.Win();
-            }
-
+            actionButtons.SetActive(false);
+            partyButtons.SetActive(false);
+            SavePlayerParty();
+            GameManager.instance.Win();
             return;
         }
+
+        if (!player.IsAlive())
+        {
+            Debug.Log(player.name + " has fainted!");
+
+            SwitchToNextAliveCreature();
+        }
+    }
+    public void SwitchToNextAliveCreature()
+    {
+        Creature nextCreature = null;
+
+        foreach (Creature creature in playerParty)
+        {
+            if (creature != null &&
+                creature.IsAlive() &&
+                creature != player)
+            {
+                nextCreature = creature;
+                break;
+            }
+        }
+
+        if (nextCreature == null)
+        {
+            actionButtons.SetActive(false);
+            partyButtons.SetActive(false);
+
+            GameManager.instance.Lose();
+            return;
+        }
+
+        player.gameObject.SetActive(false);
+
+        player = nextCreature;
+        player.gameObject.SetActive(true);
+
+        if (playerTurn)
+        {
+            currentCreature = player;
+            targetCreature = opponent;
+
+            UpdateMoveButtons();
+        }
+        else
+        {
+            currentCreature = opponent;
+            targetCreature = player;
+        }
+
+        playerHealthBar = player.healthBar;
+        PlayerTurnIndicator = player.turnIndicator;
+
+        HandleUI();
+
+ 
     }
     public void UpdateMoveButtons()
     {
@@ -290,12 +384,143 @@ public class BattleManager : MonoBehaviour
         }
         if(currentCreature.HasStatus(StatusType.FissureDebuff))
         {
-            currentAP -= playerBaseAP/2;
+            currentAP -= currentBaseAP / 2;
         }
         if(currentCreature.HasStatus(StatusType.StoneTossDebuff))
         {
             currentAP -= 1;
         }
+        currentAP = Mathf.Max(0, currentAP);
 
     }
+    public void SwapParty(Creature newCreature)
+    {
+        if (!playerTurn)
+            return;
+
+        if (newCreature == null || !playerParty.Contains(newCreature))
+            return;
+
+        if (newCreature == player)
+            return;
+
+        if (!newCreature.IsAlive())
+        {
+            Debug.Log("This creature has fainted!");
+            return;
+        }
+
+        if (currentAP < 1)
+        {
+            Debug.Log("Not enough AP to swap!");
+            return;
+        }
+
+        currentAP--;
+
+        Creature oldCreature = player;
+
+        oldCreature.gameObject.SetActive(false);
+
+        player = newCreature;
+        player.gameObject.SetActive(true);
+
+        currentCreature = player;
+        targetCreature = opponent;
+
+        playerHealthBar = player.healthBar;
+        PlayerTurnIndicator = player.turnIndicator;
+
+        UpdateMoveButtons();
+        HandleUI();
+
+        Debug.Log("Switched to " + player.name);
+    }
+    public void SwapToCreature(int index)
+    {
+        if (index < 0 || index >= playerParty.Count)
+            return;
+
+        SwapParty(playerParty[index]);
+    }
+    public void CreatureSwapMenu()
+    {
+        actionButtons.SetActive(false);
+        partyButtons.SetActive(true);
+    }
+    public void attackMenu()
+    {
+        actionButtons.SetActive(true);
+        partyButtons.SetActive(false);
+    }
+    
+    public void InitializeEnemyCreature()
+    {
+
+        Creature prefab = BattleSceneDataHolder.enemyCreature;
+        Creature newCreature = Instantiate(prefab, enemySpawn.position, enemySpawn.rotation, enemyPlatform.transform);
+        opponent = newCreature;
+    }
+    public void InitializePlayerParty()
+    {
+        playerParty.Clear();
+
+        playerCreaturePrefabs = BattleSceneDataHolder.playerParty;
+
+        if (playerCreaturePrefabs.Count == 0)
+        {
+            Debug.LogError("No creature prefabs assigned!");
+            return;
+        }
+
+        for (int i = 0; i < playerCreaturePrefabs.Count; i++)
+        {
+            Creature prefab = playerCreaturePrefabs[i];
+
+            if (prefab == null)
+                continue;
+
+            Creature newCreature = Instantiate(prefab, playerSpawnPoint.position, playerSpawnPoint.rotation, allyPlatform.transform);
+
+            if (i < BattleSceneDataHolder.playerCreatureStates.Count)
+            {
+                BattleSceneDataHolder.playerCreatureStates[i].ApplyTo(newCreature);
+
+                Debug.Log(newCreature.name + " data restored!");
+            }
+
+            playerParty.Add(newCreature);
+
+            newCreature.gameObject.SetActive(false);
+        }
+
+        if (playerParty.Count > 0)
+        {
+            player = playerParty[0];
+
+            player.gameObject.SetActive(true);
+
+            Debug.Log("Starting creature: " + player.name);
+            SwitchToNextAliveCreature();
+        }
+    }
+
+    public void SavePlayerParty()
+    {
+        BattleSceneDataHolder.playerCreatureStates.Clear();
+
+        foreach (Creature creature in playerParty)
+        {
+            if (creature == null)
+                continue;
+
+            CreatureSaveData data = new CreatureSaveData(creature);
+
+            BattleSceneDataHolder.playerCreatureStates.Add(data);
+        }
+
+        Debug.Log("Player party saved!");
+    }
+
+
 }
