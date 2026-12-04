@@ -55,3 +55,66 @@ us figure out the scope of the final project for this assignment.
 
 ## Unlisted video
 https://youtu.be/kNI-LwwLT5k 
+
+
+## Final Course Project
+
+## Shaders
+
+**Sky**
+
+
+<img width="491" height="277" alt="image" src="https://github.com/user-attachments/assets/47d339dd-65e8-4e76-a18e-d267f2965e5c" />
+
+
+
+<img width="233" height="194" alt="image" src="https://github.com/user-attachments/assets/b778e916-f128-4d73-a860-6983366450dd" />
+
+
+The sky shader is just a basic scrolling texture that takes time and multiplies it by x and y, then add it into tiling and offset node into the sample texture that goes into the base color of the fragment shader. This allows the sky to be offset by whatever value chosen as well as multiplied by time to ensure that it moves. This creates the illusion of a moving sky instead of a still and boring sky that doesn't make sense.
+
+**Swamp**
+
+
+<img width="476" height="359" alt="image" src="https://github.com/user-attachments/assets/c4e5bd88-ad09-4e23-9934-fed5e45c7dfd" />
+
+
+
+<img width="470" height="366" alt="image" src="https://github.com/user-attachments/assets/1e007fca-a39d-471b-b4d8-047f071e88e7" />
+
+
+
+The swamp shader is also another scrolling texture that allows it to make the illusion of the swamp not look like still water because swamp water has a little movement to it. For this we multiplied scroll speed by time and plugged it into a tiling and offset node which went into the sample texture and being dragged into the base color. The other part was using the position in the vertex part because that is what allowed us to create the height map so there is texture to it and not it looking all flat. This was achieved by taking our height map texture and multiplying it by a float which multiplies by a normal vector. After that we added that value to the position node and plugged it into vertex part.
+
+**Ripple effect**
+
+
+<img width="507" height="181" alt="image" src="https://github.com/user-attachments/assets/cd023caf-6b5e-443f-ab40-c25cf246580d" />
+
+
+
+<img width="668" height="282" alt="image" src="https://github.com/user-attachments/assets/ef474acc-a15f-4ce3-a4d8-955f37934e26" />
+
+
+
+The ripple effect shader is a bit more complicated as it uses 2 particle systems as well. One particle system is used to create the rain effect that collides with the ground and when it collides there is the sub emitter particle of the ripple effect that spawns in. The shader itself is composed of time being multiplied by a speed float to create how fast the ripples should actually be. This is being multiplied by our uv that goes into a length node. These 2 things go into a subtract node which goes into a sine node to create the actual ripple effect. Then we have the texture which is just a ring is being multiplied by the ripple height which then multiplies by a normal vector. After it gets added to a position node and then gets plugged into the vertex part to create the effect of it.
+
+**Grass**
+
+
+<img width="623" height="499" alt="image" src="https://github.com/user-attachments/assets/e05d83ff-5289-4a4a-9484-7c31e90b250a" />
+
+
+
+<img width="689" height="385" alt="image" src="https://github.com/user-attachments/assets/d18cefca-1678-455d-a292-390b7988bed6" />
+
+
+
+The grass shader is using time multiplied by wind speed which goes into a tiling and offset node with position to get the position of the grass and makes it move. It then goes into a gradient noise that has a scale of the wind size float which is being multiplied by the wind intensity. After that we take the position and saturate it to get only the vales above 0 and multiply that by the gradient noise to where it clamps the grass to the ground. We take the top and bottom color and lerp it with vertex colors. Then we put the sample texture into the alpha of the fragment shader because if not it is just 2 planes and it would not be using the alpha clipping that was created for the grass.
+
+
+## Reflection
+
+## Unlisted Video
+https://youtu.be/u82wSYV58cQ
+
