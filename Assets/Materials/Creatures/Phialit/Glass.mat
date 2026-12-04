@@ -121,8 +121,8 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.1716981, g: 1, b: 0.8260658, a: 1}
-    - _Color2: {r: 0, g: 1, b: 0.84416634, a: 1}
+    - _Color: {r: 0.17254901, g: 0.9934921, b: 1, a: 1}
+    - _Color2: {r: 1, g: 0.67879397, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FresnelColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
