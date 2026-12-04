@@ -110,8 +110,20 @@ The ripple effect shader is a bit more complicated as it uses 2 particle systems
 
 
 
-The grass shader is using time multiplied by wind speed which goes into a tiling and offset node with position to get the position of the grass and makes it move. It then goes into a gradient noise that has a scale of the wind size float which is being multiplied by the wind intensity. After that we take the position and saturate it to get only the vales above 0 and multiply that by the gradient noise to where it clamps the grass to the ground. We take the top and bottom color and lerp it with vertex colors. Then we put the sample texture into the alpha of the fragment shader because if not it is just 2 planes and it would not be using the alpha clipping that was created for the grass.
+The grass shader is using time multiplied by wind speed which goes into a tiling and offset node with position to get the position of the grass and makes it move. It then goes into a gradient noise that has a scale of the wind size float which is being multiplied by the wind intensity. After that we take the position and saturate it to get only the vales above 0 and multiply that by the gradient noise to where it clamps the grass to the ground. We take the top and bottom color and lerp it with vertex colors. Then we put the sample texture iit gnto the alpha of the fragment shader because if not it is just 2 planes and it would not be using the alpha clipping that was created for the grass.
 
+**Glass**
+<img width="577" height="380" alt="image" src="https://github.com/user-attachments/assets/3544325a-a8e9-40bc-b7be-e505e31b4c9c" />
+
+
+<img width="927" height="662" alt="image" src="https://github.com/user-attachments/assets/16e8b15d-c129-4f21-b156-74908b6e2d51" />
+glass effect shader is using a fresnel effect which is then multiplied by the normal vector, and negated to get the right direction. Then multiply it by a float called refraction strength, and then multiplied by   screen position, then it is added to help get the outer rim effect of the glass. On the bottom branch it is just the fresnel effect added with a base amount for the opacity and then saturated and outputed to   the alpha layer.
+ 
+**Lava**
+
+<img width="997" height="632" alt="image" src="https://github.com/user-attachments/assets/e2b8e6e9-d8cc-441e-8da2-fdc5cbb1eaa3" />
+
+The lava shader is a type of scrolling shader, it starts off as a scrolling shader, which takes the X/Y components and adds it to the uv. then I used a gradient noise to get random patterns, then use smoothstep to bring out the black sections more without making it completely black, then multiplied it by a texture and colored it then put it with the emissions channel. 
 
 ## Reflection
 
