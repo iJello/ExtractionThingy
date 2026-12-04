@@ -63,7 +63,11 @@ https://youtu.be/kNI-LwwLT5k
 
 **Sky**
 
+
 <img width="491" height="277" alt="image" src="https://github.com/user-attachments/assets/47d339dd-65e8-4e76-a18e-d267f2965e5c" />
+
+
+
 <img width="233" height="194" alt="image" src="https://github.com/user-attachments/assets/b778e916-f128-4d73-a860-6983366450dd" />
 
 
@@ -71,7 +75,11 @@ The sky shader is just a basic scrolling texture that takes time and multiplies 
 
 **Swamp**
 
+
 <img width="476" height="359" alt="image" src="https://github.com/user-attachments/assets/c4e5bd88-ad09-4e23-9934-fed5e45c7dfd" />
+
+
+
 <img width="470" height="366" alt="image" src="https://github.com/user-attachments/assets/1e007fca-a39d-471b-b4d8-047f071e88e7" />
 
 
@@ -80,7 +88,11 @@ The swamp shader is also another scrolling texture that allows it to make the il
 
 **Ripple effect**
 
+
 <img width="507" height="181" alt="image" src="https://github.com/user-attachments/assets/cd023caf-6b5e-443f-ab40-c25cf246580d" />
+
+
+
 <img width="668" height="282" alt="image" src="https://github.com/user-attachments/assets/ef474acc-a15f-4ce3-a4d8-955f37934e26" />
 
 
@@ -91,6 +103,9 @@ The ripple effect shader is a bit more complicated as it uses 2 particle systems
 
 
 <img width="623" height="499" alt="image" src="https://github.com/user-attachments/assets/e05d83ff-5289-4a4a-9484-7c31e90b250a" />
+
+
+
 <img width="689" height="385" alt="image" src="https://github.com/user-attachments/assets/d18cefca-1678-455d-a292-390b7988bed6" />
 
 
