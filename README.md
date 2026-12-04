@@ -113,10 +113,12 @@ The ripple effect shader is a bit more complicated as it uses 2 particle systems
 The grass shader is using time multiplied by wind speed which goes into a tiling and offset node with position to get the position of the grass and makes it move. It then goes into a gradient noise that has a scale of the wind size float which is being multiplied by the wind intensity. After that we take the position and saturate it to get only the vales above 0 and multiply that by the gradient noise to where it clamps the grass to the ground. We take the top and bottom color and lerp it with vertex colors. Then we put the sample texture iit gnto the alpha of the fragment shader because if not it is just 2 planes and it would not be using the alpha clipping that was created for the grass.
 
 **Glass**
-<img width="577" height="380" alt="image" src="https://github.com/user-attachments/assets/3544325a-a8e9-40bc-b7be-e505e31b4c9c" />
+<img width="432" height="385" alt="image" src="https://github.com/user-attachments/assets/39f78d8c-aa7e-4d5b-ab36-05c392d53485" />
 
 
-<img width="927" height="662" alt="image" src="https://github.com/user-attachments/assets/16e8b15d-c129-4f21-b156-74908b6e2d51" />
+
+<img width="1031" height="717" alt="image" src="https://github.com/user-attachments/assets/af71bf4b-7e52-4e42-87d1-38fe30361339" />
+
 glass effect shader is using a fresnel effect which is then multiplied by the normal vector, and negated to get the right direction. Then multiply it by a float called refraction strength, and then multiplied by   screen position, then it is added to help get the outer rim effect of the glass. On the bottom branch it is just the fresnel effect added with a base amount for the opacity and then saturated and outputed to   the alpha layer.
  
 **Lava**
@@ -126,7 +128,10 @@ glass effect shader is using a fresnel effect which is then multiplied by the no
 The lava shader is a type of scrolling shader, it starts off as a scrolling shader, which takes the X/Y components and adds it to the uv. then I used a gradient noise to get random patterns, then use smoothstep to bring out the black sections more without making it completely black, then multiplied it by a texture and colored it then put it with the emissions channel. 
 
 ## Reflection
-
+Through the continued development of Hunting Grounds, we had more experience and our tasks became clearer over time. Throughout the creation of this project, we had   
+some struggles, with the main one being scope creep. We initially had the plan to make 3 distinct areas, The base, The Zone, and The Battle, the base would be where you would upgrade   
+and unlock various different creatures, however this became a struggle especially as we added more and more creatures. We eventually decided that this was not going to work and decided to  
+scrap the idea to make it more manageable. While our shader skills were improving, we noticed that the base shaders did not align with how we wanted our game to look, so we experimented with various different   effects to achieve the look we were going for. Overall, this project helped us work with shaders more, and has taught us about how we should approach projects in the future.
 ## Unlisted Video
 https://youtu.be/u82wSYV58cQ
 
