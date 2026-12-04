@@ -14309,7 +14309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   speed: 7
-  sprintSpeed: 2
+  sprintSpeed: 15
   cam: {fileID: 1042336988}
 --- !u!54 &1415500928
 Rigidbody:
