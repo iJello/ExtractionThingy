@@ -55,3 +55,15 @@ us figure out the scope of the final project for this assignment.
 
 ## Unlisted video
 https://youtu.be/kNI-LwwLT5k 
+
+
+## Final Course Project
+
+## Shaders
+
+**Sky**
+<img width="491" height="277" alt="image" src="https://github.com/user-attachments/assets/47d339dd-65e8-4e76-a18e-d267f2965e5c" />
+<img width="233" height="194" alt="image" src="https://github.com/user-attachments/assets/b778e916-f128-4d73-a860-6983366450dd" />
+The sky shader is just a basic scrolling texture that takes time and multiplies it by x and y, then add it into tiling and offset node into the sample texture that goes into the base color of the fragment shader. This allows the sky to be offset by whatever value chosen as well as multiplied by time to ensure that it moves. This creates the illusion of a moving sky instead of a still and boring sky that doesn't make sense.
+
+
