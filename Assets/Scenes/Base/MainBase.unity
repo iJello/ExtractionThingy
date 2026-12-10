@@ -173,9 +173,13 @@ MonoBehaviour:
   - tierObject: {fileID: 2061116819}
     upgradeCost: []
   - tierObject: {fileID: 2146684456}
-    upgradeCost: []
+    upgradeCost:
+    - type: 0
+      amount: 2000
   - tierObject: {fileID: 370264268}
-    upgradeCost: []
+    upgradeCost:
+    - type: 2
+      amount: 3000
   - tierObject: {fileID: 2076008196}
     upgradeCost: []
   - tierObject: {fileID: 831081264}

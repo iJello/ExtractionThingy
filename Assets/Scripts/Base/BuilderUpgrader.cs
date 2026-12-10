@@ -90,11 +90,18 @@ public class BuilderUpgrader : MonoBehaviour
 
     void UpdateVisuals()
     {
+        if (tiers == null || tiers.Length == 0)
+        {
+            return;
+        } 
+        
         int current = CurrentTier;
         for (int i = 0; i < tiers.Length; i++)
         {
             if (tiers[i].tierObject != null)
+            {
                 tiers[i].tierObject.SetActive(i == current);
+            }
         }
     }
 }

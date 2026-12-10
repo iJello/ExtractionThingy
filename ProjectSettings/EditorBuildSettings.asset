@@ -12,10 +12,28 @@ EditorBuildSettings:
     path: Assets/Scenes/ForestRain.unity
     guid: c15020e4eb4caad4c978aa98abf6e532
   - enabled: 1
-    path: Assets/Scenes/MainBase.unity
+    path: Assets/Scenes/Base/MainBase.unity
     guid: 1bd5fa547c313e540b396f729b69a545
   - enabled: 1
     path: Assets/Scenes/BattleScene.unity
     guid: 2837a217ca33689478ee209fb1495753
+  - enabled: 1
+    path: Assets/Scenes/Base/Armory.unity
+    guid: ad62fc4ff83045f4e97295a2a4ba9969
+  - enabled: 1
+    path: Assets/Scenes/Base/Barracks.unity
+    guid: 0c6c29fd6ab3ed44ba30294d3a752528
+  - enabled: 1
+    path: Assets/Scenes/Base/CommandCenter.unity
+    guid: 3ff7d6097c145054dafded3713edde4b
+  - enabled: 1
+    path: Assets/Scenes/Base/Farm_FarmLand.unity
+    guid: 37dfff59a53ee324db828a43dbfde673
+  - enabled: 1
+    path: Assets/Scenes/Base/MedStation.unity
+    guid: c82f3eff32f2392498f2dcdfe405ccc7
+  - enabled: 1
+    path: Assets/Scenes/Base/ScienceCenter.unity
+    guid: 1e33254c6b665af49bcf5260273e19a0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
