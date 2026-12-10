@@ -23,6 +23,8 @@ public static class PlayerProgress
     
     public static Dictionary<string, int> buildingTiers = new Dictionary<string, int>();
     
+    public static string currentBuildingInside = ""; 
+    
     public static int GetResource(ResourceType type)
     {
         return inventory.TryGetValue(type, out int count) ? count : 0;
