@@ -43,7 +43,10 @@ public class BuildingUpgradeMenu : MonoBehaviour
         Cursor.visible = false;
     
         CameraMovement camMovement = player.GetComponentInChildren<CameraMovement>();
-        if (camMovement != null) camMovement.enabled = true;
+        if (camMovement != null)
+        {
+            camMovement.enabled = true;
+        }
     }
 
     void RefreshDisplay()

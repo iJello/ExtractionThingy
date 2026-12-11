@@ -1518,17 +1518,49 @@ MonoBehaviour:
   buildingID: 
   tiers:
   - tierObject: {fileID: 0}
-    upgradeCost: []
-  - tierObject: {fileID: 0}
-    upgradeCost: []
+    upgradeCost:
+    - type: 0
+      amount: 0
   - tierObject: {fileID: 0}
     upgradeCost:
+    - type: 0
+      amount: 10
     - type: 2
-      amount: 3000
+      amount: 5
+    - type: 1
+      amount: 5
+    - type: 3
+      amount: 0
   - tierObject: {fileID: 0}
-    upgradeCost: []
+    upgradeCost:
+    - type: 0
+      amount: 20
+    - type: 2
+      amount: 20
+    - type: 1
+      amount: 10
+    - type: 3
+      amount: 5
   - tierObject: {fileID: 0}
-    upgradeCost: []
+    upgradeCost:
+    - type: 0
+      amount: 40
+    - type: 2
+      amount: 30
+    - type: 1
+      amount: 30
+    - type: 3
+      amount: 10
+  - tierObject: {fileID: 0}
+    upgradeCost:
+    - type: 0
+      amount: 80
+    - type: 2
+      amount: 60
+    - type: 1
+      amount: 50
+    - type: 3
+      amount: 40
 --- !u!4 &1894882737
 Transform:
   m_ObjectHideFlags: 0
