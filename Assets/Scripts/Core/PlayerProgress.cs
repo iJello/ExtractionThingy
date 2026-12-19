@@ -19,11 +19,15 @@ public struct ResourceAmount
 
 public static class PlayerProgress 
 {
-    public static Dictionary<ResourceType, int> inventory = new Dictionary<ResourceType, int>();
+    private static Dictionary<ResourceType, int> inventory = new Dictionary<ResourceType, int>();
     
-    public static Dictionary<string, int> buildingTiers = new Dictionary<string, int>();
+    private static Dictionary<string, int> buildingTiers = new Dictionary<string, int>();
     
-    public static string currentBuildingInside = ""; 
+    public static string currentBuildingInside = "";
+
+    private static string selectedZone = "";
+    private static int selectedTime = 1;
+    
     
     public static int GetResource(ResourceType type)
     {
@@ -75,6 +79,26 @@ public static class PlayerProgress
     {
         buildingTiers[buildingID] = tier;
         Debug.Log($"Tier set: {buildingID} -> {tier}");
+    }
+    
+    public static string GetSelectedZone()
+    {
+        return selectedZone;
+    }
+
+    public static void SetSelectedZone(string zone)
+    {
+        selectedZone = zone;
+    }
+    
+    public static int GetSelectedTime()
+    {
+        return selectedTime;
+    }
+
+    public static void SetSelectedTime(int time)
+    {
+        selectedTime = time;
     }
 }
 

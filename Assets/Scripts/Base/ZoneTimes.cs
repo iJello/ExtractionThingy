@@ -4,7 +4,8 @@ public class ZoneTimes : MonoBehaviour
 {
     public GameObject dayLight;
     public GameObject nightLight;
-    public  GameObject dusk_DawnLight;
+    public  GameObject duskLight;
+    public GameObject dawnLight;
     
     void Start()
     {
@@ -12,7 +13,8 @@ public class ZoneTimes : MonoBehaviour
         
         dayLight.SetActive(false);
         nightLight.SetActive(false);
-        dusk_DawnLight.SetActive(false);
+        duskLight.SetActive(false);
+        dawnLight.SetActive(false);
         
         if (barracksTier == 0 || barracksTier == 1)
         {
@@ -24,7 +26,11 @@ public class ZoneTimes : MonoBehaviour
         }
         else if (barracksTier == 3)
         {
-            dusk_DawnLight.SetActive(true);
+            duskLight.SetActive(true);
+        }
+        else if (barracksTier == 4)
+        {
+            dawnLight.SetActive(true);
         }
     }
 }

@@ -9,12 +9,14 @@ public class InteractableTerminal : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             upgradeCanvas.SetActive(true);
-            
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            
-            CameraMovement camMovement = other.GetComponentInChildren<CameraMovement>();
-            if (camMovement != null) camMovement.enabled = false;
+
+            CameraMovement cam = other.GetComponentInChildren<CameraMovement>();
+            if (cam != null)
+            {
+                cam.enabled = false;
+            }
         }
     }
 }
