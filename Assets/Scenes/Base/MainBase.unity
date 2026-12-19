@@ -563,6 +563,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4079533120961541529, guid: f3cac135b9b5eb54da67a0185ac59e23, type: 3}
   m_PrefabInstance: {fileID: 1029637194}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &831081272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831081264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea3a4bc4ce4b4438e6275ca113948f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnterBuilding
+  buildingID: CommandCenter
+  insideBuildingScene: CommandCenter
 --- !u!1 &845376411 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2123912896704486764, guid: 662514f7cd0a0ae40b11a13cad86a19e, type: 3}
@@ -671,13 +685,60 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3339638472089744518, guid: 501490ec01a796f4eaf8e07a4b7aff3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 948326716}
+    - targetCorrespondingSourceObject: {fileID: 3339638472089744518, guid: 501490ec01a796f4eaf8e07a4b7aff3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 948326715}
   m_SourcePrefab: {fileID: 100100000, guid: 501490ec01a796f4eaf8e07a4b7aff3b, type: 3}
 --- !u!4 &948326713 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2877759158029094801, guid: 501490ec01a796f4eaf8e07a4b7aff3b, type: 3}
   m_PrefabInstance: {fileID: 948326712}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &948326714 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3339638472089744518, guid: 501490ec01a796f4eaf8e07a4b7aff3b, type: 3}
+  m_PrefabInstance: {fileID: 948326712}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &948326715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948326714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea3a4bc4ce4b4438e6275ca113948f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnterBuilding
+  buildingID: CommandCenter
+  insideBuildingScene: CommandCenter
+--- !u!64 &948326716
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948326714}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5224741056587313797, guid: a49d29342b9469b4c8af4a83eae167eb, type: 3}
 --- !u!1001 &1029637194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -686,6 +747,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 48533646}
     m_Modifications:
+    - target: {fileID: 1491973559425014573, guid: f3cac135b9b5eb54da67a0185ac59e23, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1491973559425014573, guid: f3cac135b9b5eb54da67a0185ac59e23, type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4079533120961541529, guid: f3cac135b9b5eb54da67a0185ac59e23, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5
@@ -745,7 +814,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7249350839130975351, guid: f3cac135b9b5eb54da67a0185ac59e23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 831081272}
   m_SourcePrefab: {fileID: 100100000, guid: f3cac135b9b5eb54da67a0185ac59e23, type: 3}
 --- !u!1 &1047475059
 GameObject:
@@ -1827,8 +1899,55 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7292528228232110035, guid: f1bf71fee10ddbb45be7385de1fa06cb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4506984701167506269}
+    - targetCorrespondingSourceObject: {fileID: 7292528228232110035, guid: f1bf71fee10ddbb45be7385de1fa06cb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4506984701167506268}
   m_SourcePrefab: {fileID: 100100000, guid: f1bf71fee10ddbb45be7385de1fa06cb, type: 3}
+--- !u!1 &4506984701167506267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7292528228232110035, guid: f1bf71fee10ddbb45be7385de1fa06cb, type: 3}
+  m_PrefabInstance: {fileID: 4506984701167506266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &4506984701167506268
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4506984701167506267}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5224741056587313797, guid: 6e4f10cc160ee5447a9cee0b167a5beb, type: 3}
+--- !u!114 &4506984701167506269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4506984701167506267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea3a4bc4ce4b4438e6275ca113948f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnterBuilding
+  buildingID: CommandCenter
+  insideBuildingScene: CommandCenter
 --- !u!4 &7050811033428086827 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8862162142256057029, guid: f1bf71fee10ddbb45be7385de1fa06cb, type: 3}

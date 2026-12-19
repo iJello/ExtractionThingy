@@ -1599,7 +1599,7 @@ GameObject:
   - component: {fileID: 526642849}
   - component: {fileID: 526642848}
   - component: {fileID: 526642847}
-  - component: {fileID: 526642846}
+  - component: {fileID: 526642851}
   m_Layer: 0
   m_Name: SelectionTable
   m_TagString: Untagged
@@ -1607,19 +1607,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &526642846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 526642845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98d79ed1fba5a68499ca7590c1d4c1bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableTable
-  ui: {fileID: 1259471942}
 --- !u!65 &526642847
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1713,6 +1700,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &526642851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526642845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbdda81b79748f04bb38050a2225054f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableUI
+  ui: {fileID: 1259471942}
 --- !u!1 &532478551
 GameObject:
   m_ObjectHideFlags: 0
@@ -2895,7 +2895,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1259471943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3946,10 +3946,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1729731260}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 353f8067de6294b42ab3ec2150c84a8e, type: 3}
+  m_Script: {fileID: 11500000, guid: cbdda81b79748f04bb38050a2225054f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableTerminal
-  upgradeCanvas: {fileID: 163619140}
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableUI
+  ui: {fileID: 163619140}
 --- !u!1 &1811262513
 GameObject:
   m_ObjectHideFlags: 0

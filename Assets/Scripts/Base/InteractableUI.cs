@@ -1,14 +1,14 @@
 using UnityEngine;
 
-public class InteractableTerminal : MonoBehaviour
+public class InteractableUI : MonoBehaviour
 {
-    public GameObject upgradeCanvas;
+    public GameObject ui;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            upgradeCanvas.SetActive(true);
+            ui.SetActive(true);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 

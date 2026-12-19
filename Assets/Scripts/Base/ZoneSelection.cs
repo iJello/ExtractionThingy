@@ -136,11 +136,11 @@ public class ZoneSelection : MonoBehaviour
         }
         else if (time == 3)
         {
-            timeName = "Dawn";
+            timeName = "Dusk";
         }
         else
         {
-            timeName = "Dusk";
+            timeName = "Dawn";
         }
         
         statusText.text = $"Zone: {zone}\nTime: {timeName}";
