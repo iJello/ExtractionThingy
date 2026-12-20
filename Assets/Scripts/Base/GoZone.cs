@@ -4,36 +4,22 @@ using UnityEngine.SceneManagement;
 public class GoZone : MonoBehaviour
 {
     public string zoneName = "";
-    public string zoneScene = ""; 
-    public int requiredCCTier = 1;
-
-    void Start()
-    {
-        int currentTier = PlayerProgress.GetTier("CommandCenter");
-        
-        if (currentTier < requiredCCTier)
-        {
-            gameObject.SetActive(false); 
-        }
-    }
-    
-    void Update()
-    {
-        if (!gameObject.activeSelf)
-        {
-            if (PlayerProgress.GetTier("CommandCenter") >= requiredCCTier)
-            {
-                gameObject.SetActive(true);
-            }
-        }
-    }
+    public string zoneScene = "";
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player"))
         {
-            Debug.Log($"Traveling to {zoneName}...");
-            SceneManager.LoadScene(zoneScene);
+            return;
         }
+
+        if (PlayerProgress.GetSelectedZone() != zoneName)
+        {
+            Debug.Log($"This portal is for {zoneName}, but the selected zone is '{PlayerProgress.GetSelectedZone()}'.");
+            return;
+        }
+
+        Debug.Log($"Traveling to {zoneName} at time {PlayerProgress.GetSelectedTime()}...");
+        SceneManager.LoadScene(zoneScene);
     }
 }
