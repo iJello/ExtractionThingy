@@ -66,13 +66,34 @@ public class GameManager : MonoBehaviour
         {
             endGamePanel.SetActive(true);
         }
+        
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
 
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+        {
+            CameraMovement cam = player.GetComponentInChildren<CameraMovement>();
+            if (cam != null)
+            {
+                cam.enabled = false;
+            }
+        }
+        
         Time.timeScale = 0f;
     }
 
-    private void GoToMainBase()
+    public void GoToMainBase()
     {
         Time.timeScale = 1f;
+
+        if (endGamePanel != null)
+        {
+            endGamePanel.SetActive(false);
+        }
+
+        gameEnded = false;
+
         SceneManager.LoadScene("MainBase");
     }
 }
