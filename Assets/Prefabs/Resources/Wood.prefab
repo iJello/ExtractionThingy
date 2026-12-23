@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7870540761361959106}
   - component: {fileID: 7507236180813919494}
   - component: {fileID: 2989697931703003096}
-  - component: {fileID: 9006507343092984086}
+  - component: {fileID: 4727519501483121258}
   m_Layer: 0
   m_Name: Wood
   m_TagString: Untagged
@@ -114,7 +114,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8150802163315927763, guid: f9bbfa0b5f0d17e4d9d2a465882972f1, type: 3}
---- !u!114 &9006507343092984086
+--- !u!114 &4727519501483121258
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -123,7 +123,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 6007896944339814229}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ab3beb6dd8ebe04794fac901a077a05, type: 3}
+  m_Script: {fileID: 11500000, guid: d6898c8b372dcbd4ca43b1fd0c8448d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
-  item: {fileID: 11400000, guid: e5f01e172abe7dc42a3390a4acc224ef, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::ResourcePickup
+  resourceType: 0
+  amount: 1

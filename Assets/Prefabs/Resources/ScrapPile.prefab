@@ -77,7 +77,7 @@ PrefabInstance:
       addedObject: {fileID: 7403471294744721543}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cf0b72e0283b284ab78397d9984fee8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -313011809830373059}
+      addedObject: {fileID: 1045988845022549488}
   m_SourcePrefab: {fileID: 100100000, guid: 0cf0b72e0283b284ab78397d9984fee8, type: 3}
 --- !u!1 &686343799118142713 stripped
 GameObject:
@@ -105,7 +105,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.226883, y: 5.0916824, z: 11.228882}
   m_Center: {x: 0.047935486, y: 2.0458412, z: 0.3567505}
---- !u!114 &-313011809830373059
+--- !u!114 &1045988845022549488
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -114,7 +114,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 686343799118142713}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ab3beb6dd8ebe04794fac901a077a05, type: 3}
+  m_Script: {fileID: 11500000, guid: d6898c8b372dcbd4ca43b1fd0c8448d6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
-  item: {fileID: 11400000, guid: f2cbb68513a233c4a87d71998d70ebbf, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::ResourcePickup
+  resourceType: 2
+  amount: 1

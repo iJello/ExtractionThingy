@@ -16,6 +16,6 @@ public class Inventory : MonoBehaviour
     {
         items.Add(item);
         change?.Invoke();
-        PickUpUI.instance.ShowPopup(item);
+       // PickUpUI.instance.ShowPopup(item);
     }
 }

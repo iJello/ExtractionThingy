@@ -17,8 +17,7 @@ public class ZoneSelection : MonoBehaviour
     public Button dawnButton;
     
     public TextMeshProUGUI statusText;
-
-    // Runs every time the UI Canvas is turned on
+    
     void OnEnable()
     {
         int ccTier = PlayerProgress.GetTier("CommandCenter");
@@ -146,3 +145,5 @@ public class ZoneSelection : MonoBehaviour
         statusText.text = $"Zone: {zone}\nTime: {timeName}";
     }
 }
+
+    

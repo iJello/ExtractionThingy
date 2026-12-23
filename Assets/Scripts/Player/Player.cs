@@ -6,7 +6,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float sprintSpeed = 2f;
 
     private InputSystem_Actions controls;
-    private InteractableItem currentItem;
+    private ResourcePickup currentPickup;
 
     private Rigidbody rb;
     private bool isGrounded;
@@ -38,10 +38,10 @@ public class Player : MonoBehaviour
             currentSpeed = sprintSpeed;
         }
         
-        if (interactPressed && currentItem != null)
+        if (interactPressed && currentPickup != null)
         {
-            currentItem.Interact();
-            currentItem = null;
+            currentPickup.Interact();
+            currentPickup = null;
         }
     }
 
@@ -64,19 +64,19 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent<InteractableItem>(out var item))
+        if (other.TryGetComponent<ResourcePickup>(out var pickup))
         {
-            currentItem = item;
+            currentPickup = pickup;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.TryGetComponent<InteractableItem>(out var item))
+        if (other.TryGetComponent<ResourcePickup>(out var pickup))
         {
-            if (currentItem == item)
+            if (currentPickup == pickup)
             {
-                currentItem = null;
+                currentPickup = null;
             }
         }
     }
