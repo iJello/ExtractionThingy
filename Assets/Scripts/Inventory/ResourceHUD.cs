@@ -4,9 +4,16 @@ using TMPro;
 public class ResourceHUD : MonoBehaviour
 {
     public TextMeshProUGUI hudText;
+    public static ResourceHUD instance;
 
     void Awake()
     {
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
         DontDestroyOnLoad(gameObject);
     }
 
