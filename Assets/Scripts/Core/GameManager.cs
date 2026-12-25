@@ -30,11 +30,6 @@ public class GameManager : MonoBehaviour
         {
             endGamePanel.SetActive(false);
         }
-
-        if (continueButton != null)
-        {
-            continueButton.onClick.AddListener(GoToMainBase);
-        }
     }
 
     public void Win()
@@ -85,6 +80,7 @@ public class GameManager : MonoBehaviour
 
     public void GoToMainBase()
     {
+        Debug.Log("CONTINUE BUTTON CLICKED!");
         Time.timeScale = 1f;
 
         if (endGamePanel != null)

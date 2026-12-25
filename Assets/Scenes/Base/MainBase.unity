@@ -2132,9 +2132,8 @@ GameObject:
   - component: {fileID: 1583857796}
   - component: {fileID: 1583857795}
   - component: {fileID: 1583857794}
-  - component: {fileID: 1583857793}
-  - component: {fileID: 1583857792}
   - component: {fileID: 1583857791}
+  - component: {fileID: 1583857797}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2155,35 +2154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceHUD
   hudText: {fileID: 1601375768}
---- !u!114 &1583857792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1583857790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e790c5ceb24df04d8260bd615232276, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourceDebugUI
---- !u!114 &1583857793
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1583857790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!114 &1583857794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2253,6 +2223,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1583857797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583857790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e6bb4f23e89684cad2c19cebf79aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpUI
+  popupPrefab: {fileID: 4630445586723770011, guid: 6debcf2362b4c3d4eb7c522e17e78654, type: 3}
+  popupParent: {fileID: 475260885}
+  woodIcon: {fileID: 21300000, guid: 937fd504aa0fd6f4ab478f9cc9017524, type: 3}
+  stoneIcon: {fileID: 21300000, guid: 9fccb178dff806a47be9eb3dbf0eec4c, type: 3}
+  scrapMetalIcon: {fileID: 21300000, guid: 09d92fc9814c01443b389a7f07bf6956, type: 3}
+  goldIcon: {fileID: 21300000, guid: 57d7ab7d7fbd71e418b671ffbd37ff8f, type: 3}
 --- !u!1 &1601375767
 GameObject:
   m_ObjectHideFlags: 0
