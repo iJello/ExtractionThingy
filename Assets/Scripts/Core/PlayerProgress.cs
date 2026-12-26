@@ -20,8 +20,8 @@ public struct ResourceAmount
 public static class PlayerProgress 
 {
     private static Dictionary<ResourceType, int> inventory = new Dictionary<ResourceType, int>();
-    
     private static Dictionary<string, int> buildingTiers = new Dictionary<string, int>();
+    private static Dictionary<ResourceType, int> expeditionInventory = new Dictionary<ResourceType, int>();
     
     public static string currentBuildingInside = "";
 
@@ -99,6 +99,38 @@ public static class PlayerProgress
     public static void SetSelectedTime(int time)
     {
         selectedTime = time;
+    }
+    
+    public static void ClearZoneSelection()
+    {
+        selectedZone = "";
+        selectedTime = 1;
+    }
+
+    public static int GetExpeditionResource(ResourceType type)
+    {
+        return expeditionInventory.TryGetValue(type, out int count) ? count : 0;
+    }
+
+    public static void AddExpeditionResources(ResourceType type, int amount)
+    {
+        expeditionInventory[type] = GetExpeditionResource(type) + amount;
+    }
+
+    public static void CommitExpeditionResources()
+    {
+        foreach (ResourceType type in expeditionInventory.Keys)
+        {
+            int amount = expeditionInventory[type];
+            AddResource(type, amount);
+        }
+
+        expeditionInventory.Clear();
+    }
+
+    public static void ClearExpeditionResources()
+    {
+        expeditionInventory.Clear();
     }
 }
 

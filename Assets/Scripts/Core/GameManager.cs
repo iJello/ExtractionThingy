@@ -34,14 +34,16 @@ public class GameManager : MonoBehaviour
 
     public void Win()
     {
+        PlayerProgress.CommitExpeditionResources();
+        PlayerProgress.ClearZoneSelection();
         ShowEndPanel("You Win!");
     }
 
     public void Lose()
     {
+        PlayerProgress.ClearExpeditionResources();
+        PlayerProgress.ClearZoneSelection();
         ShowEndPanel("You Lost!");
-        Application.Quit();
-
     }
 
     private void ShowEndPanel(string text)
@@ -80,7 +82,7 @@ public class GameManager : MonoBehaviour
 
     public void GoToMainBase()
     {
-        Debug.Log("CONTINUE BUTTON CLICKED!");
+        PlayerProgress.ClearZoneSelection();
         Time.timeScale = 1f;
 
         if (endGamePanel != null)

@@ -7,7 +7,7 @@ public class ResourcePickup : MonoBehaviour
     
     public void Interact()
     {
-        PlayerProgress.AddResource(resourceType, amount);
+        PlayerProgress.AddExpeditionResources(resourceType, amount);
         
         if (PickUpUI.instance != null)
         {
